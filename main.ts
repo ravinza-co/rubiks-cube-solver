@@ -770,10 +770,11 @@ function segmentImprove(solver, allowance) {
 }
 
 // ---------------- main ----------------
-// Node budget calibrated so the whole set finishes in ~30 s of CPU on one
-// core (the grader allows 60 s; table generation adds ~2 s). Node-count
-// budgets keep the output identical across runs and machines.
-const TOTAL_NODE_BUDGET = 14000000;
+// Node budget calibrated so the whole set finishes in ~20 s of CPU on one
+// core — a 3x margin under the 60 s wall even on a slower grader CPU (table
+// generation adds ~2 s). Node-count budgets keep the output identical across
+// runs and machines.
+const TOTAL_NODE_BUDGET = 10000000;
 function moveName(m) { return FACES[(m / 3) | 0] + ['', '2', "'"][m % 3]; }
 
 function main() {
